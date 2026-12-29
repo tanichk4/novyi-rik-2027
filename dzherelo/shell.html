@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>До Нового року 2027</title>
+<style>
+@font-face{font-family:Yeseva;src:url(data:font/woff2;base64,__YESEVA__) format('woff2')}
+@font-face{font-family:JostUA;src:url(data:font/woff2;base64,__JOST__) format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a1330;color:#f6fbfa;color-scheme:dark}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#text{position:fixed;left:calc(50% + 125*var(--u));top:calc(118*var(--u));transform:translateX(-50%);text-align:center;white-space:nowrap;font-family:Yeseva,serif}
+#title{font-size:calc(62*var(--u));line-height:1.1}
+#clock{display:flex;gap:calc(66*var(--u));margin-top:calc(26*var(--u))}
+.unit b{display:flex;justify-content:center;font-weight:400;font-size:calc(168*var(--u));line-height:1;font-variant-numeric:lining-nums}
+.unit i{display:block;width:.65em;text-align:center;font-style:normal}
+.unit span{display:block;margin-top:calc(8*var(--u));font:500 calc(29*var(--u))/1.2 JostUA,sans-serif;color:#e6ebf8}
+#text{text-shadow:0 0 calc(26*var(--u)) rgba(8,14,38,.8)}
+#big,#greet{display:none;font-weight:400;line-height:1;margin:0}
+#big{font-size:calc(470*var(--u));margin-top:calc(-10*var(--u))}
+#greet{font-size:calc(106*var(--u));margin-top:calc(140*var(--u))}
+.last #title,.last #clock,.year #title,.year #clock{display:none}
+.last #big,.year #greet{display:block}
+@media(prefers-reduced-motion:no-preference){
+#big.pop{animation:pop .5s cubic-bezier(.2,.8,.3,1)}
+.year #greet{animation:rise 1.4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{transform:scale(1.14);opacity:.35}}
+@keyframes rise{from{transform:translateY(calc(26*var(--u)));opacity:0}}}
+#panel{position:fixed;left:calc(50% + 125*var(--u));top:calc(498*var(--u));transform:translateX(-50%);text-align:center;font:500 max(14px,calc(23*var(--u)))/1.35 JostUA,sans-serif;color:#f2f5fd;white-space:nowrap}
+#panel[hidden]{display:none}
+#panel p{margin:calc(14*var(--u)) 0 0}
+button{min-height:44px;padding:calc(13*var(--u)) calc(38*var(--u));border-radius:calc(12*var(--u));font:500 max(16px,calc(30*var(--u)))/1.2 JostUA,sans-serif;cursor:pointer;color:#fff;border:2px solid #f2f5fd;background:transparent}
+#go{background:#c81f2b;border-color:#c81f2b;margin-right:calc(14*var(--u))}
+#go:hover{background:#de3540}#try:hover{background:rgba(255,255,255,.16)}
+button:focus-visible{outline:3px solid #ffd27d;outline-offset:3px}
+#note{position:fixed;right:calc(36*var(--u));top:calc(112*var(--u));font:500 max(14px,calc(26*var(--u)))/1.2 JostUA,sans-serif;color:#e6ebf8}
+.idle{cursor:none}
+</style></head><body>
+<canvas id="cv" role="img" aria-label="Засніжений вечір: ялинка, сніговик, хатинки, подарунки, імбирне печиво, шампанське й мандарини"></canvas>
+<div id="text"><div id="title">До Нового року</div><div id="clock"></div><div id="big"></div><h1 id="greet">З Новим 2027 роком!</h1></div>
+<div id="panel"><button id="go">Почати</button><button id="try">Перевірка</button><p>На весь екран і зі звуком. M вимикає звук, Esc виходить.</p></div>
+<div id="note" role="status"></div>
+<script>
+const SOUNDS=__SOUNDS__;
+__SCENE__
+__SHOW__
+__MAIN__
+</script></body></html>
