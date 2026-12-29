@@ -19,6 +19,8 @@ const SHOW=(()=>{
   const add=(t,x,y,R,type,col,extra)=>L.push(makeBurst({t,x,y,R,type,col,...extra},r));
   add(0,.56,330,520,'first','gold',{n:330,rise:1.5,core:'white',big:1});add(.35,.56,330,300,'peony','tang',{n:170,rise:.01,inner:1});
   add(4.0,.36,300,230,'peony','tang');add(5.0,.8,280,240,'peony','white');
+  // останні 30 секунд: невеликі залпи обабіч великих цифр
+  for(let j=0;j<9;j++)add(-29.5+j*3,[.30,.84,.38,.78][j%4]+r()*.03,210+r()*150,125+j*8,j%3===2?'chrys':'peony',cs[(j+2)%3]);
   let t=6.4,i=0;
   while(t<79){
     const heat=t/79,type=['peony','chrys','willow','peony','ring','chrys'][i%6];
@@ -71,12 +73,12 @@ function drawFireworks(c,t,vw){
 // Звуки: [секунда від півночі, файл, гучність, висота, ліво/право]
 const CUES=(()=>{
   const r=rng(404),q=[];
-  for(let s=10;s>=1;s--)q.push([-s,'tik-'+(s%2+1),.3,1,0]);
+  for(let s=30;s>=1;s--)q.push([-s,'tik-'+(s%2+1),s>10?.17:.3,1,0]);
   q.push([-1.5,'raketa',.16,.6,0],[1.7,'korok',.42,1,.35],[2.7,'kelykhy-1',.3,1,.4],[3.15,'kelykhy-3',.2,1,.45]);
   SHOW.forEach((b,i)=>{
     if(b.inner)return;const pan=(b.x-.5)*1.1,rate=.8+r()*.28;
     if(b.big){q.push([b.t,'feier-velykyi',b.type==='final'?.62:.56,b.type==='final'?.85:1,0],[b.t+.9,'iskry',.16,1,0]);if(b.type==='final')q.push([b.t-1.9,'raketa',.2,.5,0],[b.t+3.2,'iskry',.12,.9,.2],[b.t+5.6,'kelykhy-2',.24,1,.4])}
-    else{q.push([b.t,'feier-'+(i%6+1),.27+.17*Math.min(1,(b.R-150)/170),rate,pan]);if(b.type==='willow'||b.type==='chrys'&&i%2)q.push([b.t+.8,'iskry',.07,1.05,pan])}
+    else{q.push([b.t,'feier-'+(i%6+1),.27+.17*Math.min(1,Math.max(-.6,(b.R-150)/170)),rate,pan]);if(b.type==='willow'||b.type==='chrys'&&i%2)q.push([b.t+.8,'iskry',.07,1.05,pan])}
   });
   return q.sort((a,b)=>a[0]-b[0]);
 })();

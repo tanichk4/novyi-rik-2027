@@ -24,19 +24,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .year #greet{animation:rise 1.4s cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{transform:scale(1.14);opacity:.35}}
 @keyframes rise{from{transform:translateY(calc(26*var(--u)));opacity:0}}}
-#panel{position:fixed;left:calc(50% + 125*var(--u));top:calc(498*var(--u));transform:translateX(-50%);text-align:center;font:500 max(14px,calc(23*var(--u)))/1.35 JostUA,sans-serif;color:#f2f5fd;white-space:nowrap}
-#panel[hidden]{display:none}
-#panel p{margin:calc(14*var(--u)) 0 0}
-button{min-height:44px;padding:calc(13*var(--u)) calc(38*var(--u));border-radius:calc(12*var(--u));font:500 max(16px,calc(30*var(--u)))/1.2 JostUA,sans-serif;cursor:pointer;color:#fff;border:2px solid #f2f5fd;background:transparent}
-#go{background:#c81f2b;border-color:#c81f2b;margin-right:calc(14*var(--u))}
-#go:hover{background:#de3540}#try:hover{background:rgba(255,255,255,.16)}
-button:focus-visible{outline:3px solid #ffd27d;outline-offset:3px}
+#hint{position:fixed;left:calc(50% + 125*var(--u));top:calc(590*var(--u));transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font:500 max(14px,calc(25*var(--u)))/1.35 JostUA,sans-serif;color:#f2f5fd;text-shadow:0 0 calc(14*var(--u)) rgba(8,14,38,.9)}
+#hint[hidden]{display:none}
 #note{position:fixed;right:calc(36*var(--u));top:calc(112*var(--u));font:500 max(14px,calc(26*var(--u)))/1.2 JostUA,sans-serif;color:#e6ebf8}
 .idle{cursor:none}
 </style></head><body>
 <canvas id="cv" role="img" aria-label="Засніжений вечір: ялинка, сніговик, хатинки, подарунки, імбирне печиво, шампанське й мандарини"></canvas>
 <div id="text"><div id="title">До Нового року</div><div id="clock"></div><div id="big"></div><h1 id="greet">З Новим 2027 роком!</h1></div>
-<div id="panel"><button id="go">Почати</button><button id="try">Перевірка</button><p>На весь екран і зі звуком. M вимикає звук, Esc виходить.</p></div>
+<div id="hint" hidden>Клацніть будь-де, щоб увімкнути звук</div>
 <div id="note" role="status"></div>
 <script>
 const SOUNDS=__SOUNDS__;
